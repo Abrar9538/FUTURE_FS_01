@@ -4,24 +4,24 @@ import { GraduationCap, MapPin, Calendar, Award } from "lucide-react";
 const About = () => {
     const education = [
         {
-            degree: "Bachelor of Technology (B.Tech) in AI & ML",
-            institution: "Alliance University, Bangalore",
-            year: "2023 - 2027",
-            score: "CGPA: 8.0",
+            degree: "B.Tech in Computer Science and Engineering, specializing in AI/ML",
+            institution: "Alliance University, Bengaluru",
+            year: "2023 – 2027 (expected)",
+            score: "7.7 CGPA (6th semester)",
             current: true,
         },
         {
             degree: "12th Grade (PUC)",
             institution: "Dayananda Sagar, Bangalore",
             year: "2023",
-            score: "86%",
+            score: "86.66%",
             current: false,
         },
         {
             degree: "10th Grade (SSLC)",
             institution: "ST. THOMAS, Bangalore",
             year: "2021",
-            score: "92%",
+            score: "92.32%",
             current: false,
         }
     ];
@@ -51,10 +51,10 @@ const About = () => {
                                 </div>
                                 <h3 className="text-2xl font-bold text-primary mb-4">Who am I?</h3>
                                 <p className="text-text-secondary leading-relaxed text-lg mb-6">
-                                    I am a motivated <span className="font-semibold text-primary">B.Tech student in Artificial Intelligence & Machine Learning</span> based in Bangalore.
+                                    I’m a B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Alliance University in Bengaluru.
                                 </p>
                                 <p className="text-text-secondary leading-relaxed text-lg">
-                                    With a strong foundation in Full-Stack Development and AI, I build real-world applications that solve problems. I'm constantly learning to bridge the gap between intelligent systems and user-friendly interfaces.
+                                    I build practical software across full-stack web development, backend systems, machine learning, deep learning, natural language processing, and AI integrations. I’m interested in building software and AI-enabled products for real-world use.
                                 </p>
 
                                 <div className="grid grid-cols-2 gap-4 mt-8">
@@ -70,33 +70,18 @@ const About = () => {
                                             <GraduationCap className="text-accent" size={18} />
                                             <h4 className="font-bold text-primary text-sm">Degree</h4>
                                         </div>
-                                        <p className="text-text-secondary font-medium">B.Tech AI & ML</p>
+                                        <p className="text-text-secondary font-medium">B.Tech CSE (AI/ML)</p>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Achievements/Interests if any - placeholder for now */}
-                            <div className="grid grid-cols-3 gap-4 text-center">
-                                <div className="p-4 rounded-xl bg-white shadow-sm border border-gray-100">
-                                    <span className="block text-2xl font-bold text-primary">5+</span>
-                                    <span className="text-xs text-text-secondary font-medium">Projects</span>
-                                </div>
-                                <div className="p-4 rounded-xl bg-white shadow-sm border border-gray-100">
-                                    <span className="block text-2xl font-bold text-primary">2+</span>
-                                    <span className="text-xs text-text-secondary font-medium">Internships</span>
-                                </div>
-                                <div className="p-4 rounded-xl bg-white shadow-sm border border-gray-100">
-                                    <span className="block text-2xl font-bold text-primary">2027</span>
-                                    <span className="text-xs text-text-secondary font-medium">Graduation</span>
-                                </div>
-                            </div>
                         </div>
 
                         {/* Education Timeline */}
-                        <div className="relative">
-                            <h3 className="text-2xl font-bold text-primary mb-8 flex items-center gap-3">
+                        <section id="education" aria-labelledby="education-heading" className="relative">
+                            <h3 id="education-heading" className="text-2xl font-bold text-primary mb-8 flex items-center gap-3">
                                 <span className="p-2 bg-secondary/10 rounded-lg text-secondary"><GraduationCap size={24} /></span>
-                                Education Journey
+                                Education
                             </h3>
 
                             <div className="pl-6 border-l-2 border-gray-200 space-y-12">
@@ -105,16 +90,16 @@ const About = () => {
                                         {/* Timeline Dot */}
                                         <span className={`absolute -left-[31px] top-1 h-4 w-4 rounded-full border-2 border-white shadow-sm ${edu.current ? 'bg-secondary ring-4 ring-secondary/20' : 'bg-gray-300'}`}></span>
 
-                                        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 group-hover:shadow-md transition-shadow relative">
+                                        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 group-hover:shadow-md transition-shadow">
                                             {edu.current && (
-                                                <span className="absolute top-4 right-4 text-xs font-bold text-secondary bg-secondary/10 px-2 py-1 rounded-full">
+                                                <span className="inline-block mb-2 text-xs font-bold text-secondary bg-secondary/10 px-2 py-1 rounded-full">
                                                     Current
                                                 </span>
                                             )}
                                             <h4 className="text-lg font-bold text-primary">{edu.institution}</h4>
                                             <p className="text-secondary font-medium mb-2">{edu.degree}</p>
 
-                                            <div className="flex items-center gap-4 text-sm text-text-secondary mt-3">
+                                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-secondary mt-3">
                                                 <span className="flex items-center gap-1"><Calendar size={14} /> {edu.year}</span>
                                                 <span className="flex items-center gap-1"><Award size={14} /> {edu.score}</span>
                                             </div>
@@ -122,7 +107,7 @@ const About = () => {
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </section>
                     </div>
                 </motion.div>
             </div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, Trophy, Code, Briefcase, Download } from "lucide-react";
+import { Award, Trophy, Code, Users, Download } from "lucide-react";
 
 const certifications = [
     {
@@ -10,24 +10,20 @@ const certifications = [
         color: "bg-blue-500"
     },
     {
-        title: "Alliance Hackathon Participant",
-        issuer: "Alliance University",
-        year: "2024",
+        title: "College Hackathon Winner",
         icon: <Trophy className="text-white" size={24} />,
         color: "bg-amber-500"
     },
     {
-        title: "AI Project Experience",
-        issuer: "Infosys",
-        year: "Real-world Project",
+        title: "Self-Directed Full-Stack Learning",
+        description: "Studied full-stack development alongside my AI/ML specialization.",
         icon: <Code className="text-white" size={24} />,
         color: "bg-indigo-500"
     },
     {
-        title: "Internship Exposure",
-        issuer: "Infosys",
-        year: "Professional Experience",
-        icon: <Briefcase className="text-white" size={24} />,
+        title: "Team Project Collaboration",
+        description: "Built and tested projects with teammates during hackathons and the Infosys Springboard internship.",
+        icon: <Users className="text-white" size={24} />,
         color: "bg-cyan-500"
     }
 ];
@@ -44,25 +40,24 @@ const Certifications = () => {
                     className="max-w-5xl mx-auto"
                 >
                     <div className="text-center mb-16">
-                        <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Achievements</span>
-                        <h2 className="text-4xl font-bold text-primary mt-2 font-heading">Certifications & Awards</h2>
+                        <h2 className="text-4xl font-bold text-primary font-heading">Achievements & Certifications</h2>
                         <div className="w-20 h-1.5 bg-secondary mx-auto mt-4 rounded-full"></div>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">
-                        {certifications.map((cert, index) => (
+                        {certifications.map((cert) => (
                             <motion.div
-                                key={index}
+                                key={cert.title}
                                 whileHover={{ scale: 1.02 }}
                                 className="glass-card p-6 rounded-2xl flex items-center gap-6 group hover:border-secondary/30 transition-colors"
                             >
-                                <div className={`w-16 h-16 rounded-2xl ${cert.color} flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform`}>
+                                <div className={`w-16 h-16 shrink-0 rounded-2xl ${cert.color} flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform`}>
                                     {cert.icon}
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-bold text-primary">{cert.title}</h3>
-                                    <p className="text-secondary font-medium">{cert.issuer}</p>
-                                    <p className="text-sm text-text-secondary mt-1">{cert.year}</p>
+                                    {cert.issuer && <p className="text-secondary font-medium">{cert.issuer}</p>}
+                                    {(cert.description || cert.year) && <p className="text-sm text-text-secondary mt-1">{cert.description || cert.year}</p>}
                                 </div>
                             </motion.div>
                         ))}
@@ -78,7 +73,8 @@ const Certifications = () => {
                         <div className="inline-flex flex-col items-center">
                             <p className="text-text-secondary mb-6 text-lg">Interested in learning more about my experience?</p>
                             <a
-                                href="/resume.pdf" // Placeholder path for now
+                                href={`${import.meta.env.BASE_URL}Abrarulhaq_ATS_Resume.pdf`}
+                                download
                                 className="group relative px-8 py-4 bg-primary text-white rounded-full font-semibold overflow-hidden shadow-xl shadow-primary/20 hover:shadow-2xl transition-all hover:-translate-y-1"
                             >
                                 <span className="relative z-10 flex items-center gap-3">

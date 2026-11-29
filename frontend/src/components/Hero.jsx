@@ -26,10 +26,10 @@ const Hero = () => {
                         Hi, I'm <span className="gradient-text">Abrarulhaq</span>
                     </h1>
                     <h2 className="text-xl md:text-2xl text-text-secondary font-medium mb-8">
-                        AI & ML Engineer | Full Stack Developer
+                        Software Development · AI/ML · Full-Stack Web Development
                     </h2>
                     <p className="text-text-secondary text-lg mb-8 leading-relaxed max-w-lg mx-auto md:mx-0">
-                        Passionate about building scalable web applications and intelligent systems using React, Node.js, and AI technologies.
+                        I’m a B.Tech Computer Science and Engineering student at Alliance University, building web applications, backend systems, and AI projects.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">

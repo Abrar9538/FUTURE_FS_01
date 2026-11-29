@@ -24,6 +24,7 @@ const Navbar = () => {
         { name: "About", to: "about" },
         { name: "Skills", to: "skills" },
         { name: "Projects", to: "projects" },
+        { name: "Experience", to: "experience" },
         { name: "Contact", to: "contact" },
     ];
 
@@ -50,7 +51,7 @@ const Navbar = () => {
                 </Link>
 
                 {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden md:flex items-center gap-4 lg:gap-8">
                     {menuItems.map((item) => (
                         <Link
                             key={item.name}
@@ -88,7 +89,8 @@ const Navbar = () => {
                         </a>
                         {/* Resume Button */}
                         <a
-                            href="#" // Add resume link if available
+                            href={`${import.meta.env.BASE_URL}Abrarulhaq_ATS_Resume.pdf`}
+                            download
                             className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-medium hover:bg-slate-800 transition-colors shadow-lg shadow-primary/20"
                         >
                             <FileText size={16} />
